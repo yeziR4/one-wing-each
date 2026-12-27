@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f3e7">
+<title>One Wing Each · A shadow play for one or two</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="./icon.svg" width="51" height="44" alt=""><h1>One Wing <i>Each</i></h1></div>
+ <nav aria-label="Show controls">
+  <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1.2-2 2.5M12 17v.1"/></svg>How to play</button>
+  <button id="settings"><svg viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Controls</button>
+  <button class="primary" id="camera"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="M15 10l6-4v12l-6-4z"/></svg><span>Use camera</span></button>
+ </nav>
+</header>
+<main>
+ <div class="strip">
+  <span id="mode"><b></b><span id="source">Practice · Camera off</span></span>
+  <div class="title"><span id="act">Act I</span><span class="orn">✦</span><h2 id="name">The moon moth</h2></div>
+  <button id="again"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10A9 9 0 1 1 5 18"/></svg>Restart<span class="expand"> act</span></button>
+ </div>
+ <section id="board" aria-label="Shadow theater">
+   <div id="art"></div>
+   <div class="edge"></div>
+   <div id="message" hidden></div>
+   <div id="finish" hidden>
+     <div class="eyebrow">Curtain call &nbsp; ✦ &nbsp; Three of three</div>
+     <h2>The sky is yours.</h2><p id="endText"></p>
+     <div class="actions"><button class="primary" id="replay">Play again</button><button id="poster">Save playbill</button></div>
+   </div>
+ </section>
+ <aside id="live" hidden>
+   <div><strong id="phase"></strong><span id="prompt"></span></div>
+   <div class="readout"><span id="detail"></span><progress id="meter" value="0" max="1" aria-label="Pose calibration or movement"></progress></div>
+   <button id="recalibrate">Recalibrate</button>
+ </aside>
+ <p id="notice" role="alert" hidden></p>
+ <section class="deck" aria-label="Wing controls">
+   <div class="wing" id="left">
+     <div class="winghead"><strong><span class="gem"></span>Left wing</strong><span class="state" id="leftState"></span></div>
+     <div class="rail" aria-hidden="true"><div class="zone"></div><div class="pin"></div></div>
+     <button id="p0" aria-describedby="leftState"><kbd>A</kbd><span>Start left wing</span></button>
+   </div>
+   <div class="wing" id="right">
+     <div class="winghead"><strong><span class="gem"></span>Right wing</strong><span class="state" id="rightState"></span></div>
+     <div class="rail" aria-hidden="true"><div class="zone"></div><div class="pin"></div></div>
+     <button id="p1" aria-describedby="rightState"><kbd>Space</kbd><span>Start right wing</span></button>
+   </div>
+ </section>
+ <div class="promptbar"><span aria-hidden="true">✦</span><p id="guide"></p><span aria-hidden="true">✦</span></div>
+ <span class="sr" id="announce" aria-live="polite" aria-atomic="true"></span>
+</main>
+<footer><span>A shadow play for one or two</span><button id="privacy">Camera &amp; privacy</button></footer>
+<dialog id="how" aria-labelledby="howtitle">
+ <button class="close" aria-label="Close">×</button>
+ <div class="eyebrow">The playbill</div><h2 id="howtitle">Give them wings.</h2>
+ <p>Three paper creatures need help carrying the last spark of daylight through the night. Share the stage or take both parts yourself.</p>
+ <ol><li><b>Choose a wing.</b> Press A for the left wing or Space for the right. You can also tap either wing button.</li>
+ <li><b>Land in the striped band.</b> Press once to glide, again to land. Missed it? Keep going. The marker turns around at the end. A wing that lands is yours to keep.</li>
+ <li><b>Join both wings.</b> Play in any order, with as much time between turns as you need. The next act starts automatically.</li></ol>
+ <p><b>With SmartSpectra</b> one player uses a small facial movement to steer. Hold inside the band for a moment. Your partner can use Space from outside the camera frame. Select Solo in Controls to steer both wings in turn.</p>
+ <p>Prefer one key or no timing? Choose Solo and Step in Controls. Escape stops the camera during play.</p>
+ <button class="primary closeThis">Back to the show</button>
+</dialog>
+<dialog id="options" aria-labelledby="opttitle">
+ <button class="close" aria-label="Close">×</button>
+ <div class="eyebrow">Make it yours</div><h2 id="opttitle">Controls</h2>
+ <fieldset><legend>Players</legend>
+ <label><input type="radio" name="players" value="duet" checked>Duet <small>Camera or A on the left, Space on the right.</small></label>
+ <label><input type="radio" name="players" value="solo">Solo <small>One camera gesture or Space plays both wings in turn.</small></label>
+ </fieldset>
+ <fieldset><legend>Keys and switches</legend>
+ <label><input type="radio" name="strategy" value="glide" checked>Glide <small>Press to start, press again to land.</small></label>
+ <label><input type="radio" name="strategy" value="step">Step <small>Each press moves a notch. The wing lands when it reaches the band.</small></label>
+ </fieldset>
+ <label><input type="checkbox" id="still">Reduce motion <small>Remove flight animations and use Step for keys.</small></label>
+ <p>Unlocked wings pause while this is open. Camera tracking stays on until you stop it or leave the tab.</p>
+ <button class="primary closeThis">Done</button>
+</dialog>
+<dialog id="connect" aria-labelledby="camtitle">
+ <button class="close" aria-label="Close">×</button>
+ <div class="eyebrow">SmartSpectra &nbsp; · &nbsp; Adults only</div>
+ <h2 id="camtitle">Play with a movement</h2>
+ <p id="setup">Keep one face in view in even light. Start at rest, then choose a small comfortable head tilt, slight turn, smile or lip opening. Stop if it feels uncomfortable.</p>
+ <p id="offline" hidden>Camera play needs the local desktop app. This page offers the complete keyboard show. Run the project with Node.js 24 and open its local address to connect SmartSpectra.</p>
+ <div class="policy">
+ <p><b>On your device.</b> The native SDK uses your default camera. This game only asks for face landmarks. It shows no video, uses no microphone and saves no key, frames, landmarks or movement history. Four movement values reach this browser over loopback. Stop, leave the tab or finish the show to end capture and discard calibration.</p>
+ <p><b>At Presage.</b> Its <a href="https://presagetech.com/legal/privacy-policy#b" target="_blank" rel="noreferrer">SDK privacy policy</a> says video and landmarks stay on your device. We turn SDK telemetry off. Authentication, model delivery, usage records and automatic AI Insights remain enabled. Presage says it sends derived measurements and any prompts to Anthropic for Insights. We request no vitals and supply no prompt. Processing may take place in the US.</p>
+ <details><summary>Retention, deletion and game terms</summary>
+ <p>Presage retains Insights during the developer account’s lifetime and deletes them within 60 days of closure. Usage records and logs may last 365 days, backups 90 days, security archives up to seven years. Legal and de-identification exceptions apply. Contact support@presagetech.com for Presage data requests. A saved playbill is just artwork. Delete it on your device.</p>
+ <p>These game terms govern One Wing Each. Adults only for camera play. No diagnostic or treatment use. Do not reverse engineer Presage technology. To the extent permitted by law, Presage disclaims warranties and liability for its technology. Use the project’s issue tracker for game questions. Please never post a key or personal data.</p>
+ </details>
+ </div>
+ <div id="keyPanel">
+ <label id="keyLabel">Your Presage API key <input type="password" autocomplete="off" spellcheck="false" id="key" placeholder="Used for this session only"></label>
+ <p id="env" hidden>Your local server has an API key configured.</p>
+ <a href="https://physiology.presagetech.com/auth/register" target="_blank" rel="noreferrer">Get a developer key</a>
+ <label class="consent"><input type="checkbox" id="agree">I’m 18 or older, alone in frame and agree to the camera use, data processing and terms above.</label>
+ <p id="camerr" role="alert" hidden></p>
+ <button class="primary" id="allow" disabled>Agree &amp; start camera</button>
+ </div>
+ <button class="closeThis">Keep camera off</button>
+</dialog>
+</body>
+</html>
